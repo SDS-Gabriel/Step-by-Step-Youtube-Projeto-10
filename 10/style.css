@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { background: #dde1e7; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+.wrapper { width: 500px; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+
+.wrapper nav { position: relative; display: flex; border-bottom: 2px solid #ddd; }
+
+.wrapper nav label { display: block; height: 50px; width: 100%; font-size: 18px; font-weight: 500; text-align: center; line-height: 50px; cursor: pointer; transition: all 0.3s ease; }
+
+.wrapper nav label:hover { background: #f2f2f2; }
+
+/* O Slider (A "barra" animada) */
+.wrapper nav .slider { position: absolute; bottom: 0; width: 20%; height: 3px; background: #5664df; transition: all 0.3s ease; }
+
+/* Lógica de deslocamento do slider conforme o radio selecionado */
+input[type="radio"] { display: none; }
+#blog:checked ~ nav .slider { left: 20%; }
+#code:checked ~ nav .slider { left: 40%; }
+#help:checked ~ nav .slider { left: 60%; }
+#about:checked ~ nav .slider { left: 80%; }
+
+/* Exibição de conteúdo */
+.content > div { display: none; padding: 20px; font-size: 16px; color: #333; }
+
+#home:checked ~ .content .content-1,
+#blog:checked ~ .content .content-2,
+#code:checked ~ .content .content-3,
+#help:checked ~ .content .content-4,
+#about:checked ~ .content .content-5 { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
